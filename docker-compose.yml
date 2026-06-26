@@ -4,12 +4,20 @@ services:
     image: backend:latest
     build: backend/
     restart: always
+    networks:
+      - backend-network
 
   nginx: 
     container_name: nginx
     image: nginx:1.31.2-alpine
     restart: always
+    networks:
+      - backend-network
     volumes:
       - ./nginx/backend.conf:/etc/nginx/conf.d/backend.conf
     ports: 
-      - 80:80
+      - ${APP_PORT}:${APP_PORT}
+
+networks:
+  backend-network:
+    driver: bridge
